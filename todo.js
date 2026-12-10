@@ -74,7 +74,8 @@ function list() {
     return;
   }
   for (const t of [...data.tasks].sort((a, b) => a.id - b.id)) {
-    console.log(`#${t.id} [${t.done ? 'x' : ' '}] ${t.title}`);
+    const duePart = t.due ? ` (hạn ${t.due})` : '';
+    console.log(`#${t.id} [${t.done ? 'x' : ' '}] ${t.title}${duePart}`);
   }
 }
 

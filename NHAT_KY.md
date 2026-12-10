@@ -34,20 +34,20 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 2: list hiện hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Planning / Duyệt từng thay đổi tệp.
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 2` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 2` | 14/14 tình huống đạt (0 thất bại) |
+| Diff | `git diff -- todo.js` | Chỉ sửa vòng lặp trong `list()` (+2/-1 dòng) |
+| Chạy thật | `node todo.js add "Học bài" --han 2026-12-20`; `node todo.js add "Mua sách"`; `node todo.js done 1`; `node todo.js list` | In `#1 [x] Học bài (hạn 2026-12-20)` và `#2 [ ] Mua sách` |
+| Bản lưu | `git diff --no-index .../ban_luu_b2.txt .../ban_sau_b2.txt` | Không có khác biệt (dữ liệu cũ in giống hệt trước khi sửa) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Không thấy chỗ hỏng | Giữ | Đạt 14/14 tình huống, giữ nguyên định dạng dữ liệu cũ và việc không có hạn. |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 14/14 | Sau khi xử lý: 14/14
 
 ## Bước 3: lệnh due
 
