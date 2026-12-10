@@ -19,15 +19,52 @@ function fail(message) {
   process.exit(1);
 }
 
+function isValidDate(dateStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const [year, month, day] = dateStr.split('-').map(Number);
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return (
+    d.getUTCFullYear() === year &&
+    d.getUTCMonth() === month - 1 &&
+    d.getUTCDate() === day
+  );
+}
+
 function add(args) {
-  const title = args.join(' ').trim();
+  const hanIndex = args.indexOf('--han');
+  if (hanIndex === -1) {
+    const title = args.join(' ').trim();
+    if (title === '') fail('Tên việc không được rỗng.');
+    const data = load();
+    const task = { id: data.nextId, title, done: false };
+    data.tasks.push(task);
+    data.nextId += 1;
+    save(data);
+    console.log(`Đã thêm #${task.id}: ${task.title}`);
+    return;
+  }
+
+  if (args.indexOf('--han', hanIndex + 1) !== -1) {
+    fail('Tham số --han bị lặp.');
+  }
+  if (args.length !== hanIndex + 2) {
+    fail('Thiếu hoặc dư giá trị sau --han (cần đúng dạng --han YYYY-MM-DD ở cuối lệnh).');
+  }
+
+  const due = args[hanIndex + 1];
+  if (!isValidDate(due)) {
+    fail(`Ngày không hợp lệ: "${due}". Cần dạng YYYY-MM-DD có thật trên lịch.`);
+  }
+
+  const title = args.slice(0, hanIndex).join(' ').trim();
   if (title === '') fail('Tên việc không được rỗng.');
+
   const data = load();
-  const task = { id: data.nextId, title, done: false };
+  const task = { id: data.nextId, title, done: false, due };
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
-  console.log(`Đã thêm #${task.id}: ${task.title}`);
+  console.log(`Đã thêm #${task.id}: ${task.title} (hạn ${task.due})`);
 }
 
 function list() {
