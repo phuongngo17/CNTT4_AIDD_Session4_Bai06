@@ -51,17 +51,17 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 3: lệnh due
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Planning / Duyệt từng thay đổi tệp.
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 3` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 3` | 20/20 tình huống đạt (0 thất bại) |
+| Diff | `git diff -- todo.js` | Thêm `todayString()`, `due(args)` và đăng ký `due` (+35/-2 dòng) |
+| Chạy thật | `node todo.js due 2026-12-10`; `node todo.js due`; `node todo.js due 2020-01-01`; `node todo.js due 2026-02-30` | Lọc đúng việc chưa xong hạn <= ngày, đánh dấu `, quá hạn` nếu `< ngày`, mặc định hôm nay, rỗng in `Không có việc đến hạn.`, ngày sai báo lỗi 1 dòng |
+| Bản lưu | `git diff --no-index .../ban_luu_b3.txt .../ban_sau_b3.txt` | Không có khác biệt (dữ liệu cũ giữ nguyên) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Không thấy chỗ hỏng | Giữ | Đạt 20/20 tình huống, sắp xếp và lọc đúng `HOP_DONG_V2.md`, không ghi dữ liệu khi chạy `due`. |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 20/20 | Sau khi xử lý: 20/20
